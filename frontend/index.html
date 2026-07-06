@@ -1,0 +1,82 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Casino</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<div id="app" class="table-default">
+  <header class="topbar">
+    <div class="balance">💰 <span id="balance">—</span></div>
+    <button id="bonus-btn" class="pill" disabled>Бонус</button>
+    <button id="shop-btn" class="pill">🛍 Магазин</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="slots">🎰 Слоты</button>
+    <button class="tab" data-tab="dice">🎲 Кости</button>
+    <button class="tab" data-tab="coinflip">🪙 Монетка</button>
+  </nav>
+
+  <main>
+    <section id="tab-slots" class="tab-panel active">
+      <div class="reels">
+        <div class="reel" id="reel-0">❔</div>
+        <div class="reel" id="reel-1">❔</div>
+        <div class="reel" id="reel-2">❔</div>
+      </div>
+      <div class="bet-row">
+        <label>Ставка</label>
+        <input type="number" id="slots-bet" value="50" min="1" />
+      </div>
+      <button class="play-btn" id="slots-play">Крутить</button>
+      <div class="result" id="slots-result"></div>
+    </section>
+
+    <section id="tab-dice" class="tab-panel">
+      <div class="dice-face" id="dice-face">🎲</div>
+      <div class="dice-picker" id="dice-picker">
+        <button data-n="1">1</button>
+        <button data-n="2">2</button>
+        <button data-n="3">3</button>
+        <button data-n="4">4</button>
+        <button data-n="5">5</button>
+        <button data-n="6">6</button>
+      </div>
+      <div class="bet-row">
+        <label>Ставка</label>
+        <input type="number" id="dice-bet" value="50" min="1" />
+      </div>
+      <button class="play-btn" id="dice-play">Бросить</button>
+      <div class="result" id="dice-result"></div>
+    </section>
+
+    <section id="tab-coinflip" class="tab-panel">
+      <div class="coin" id="coin">🪙</div>
+      <div class="coin-picker">
+        <button data-c="heads" class="choice active">Орёл</button>
+        <button data-c="tails" class="choice">Решка</button>
+      </div>
+      <div class="bet-row">
+        <label>Ставка</label>
+        <input type="number" id="coinflip-bet" value="50" min="1" />
+      </div>
+      <button class="play-btn" id="coinflip-play">Подбросить</button>
+      <div class="result" id="coinflip-result"></div>
+    </section>
+  </main>
+
+  <div id="shop-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Магазин косметики</h2>
+        <button id="shop-close">✕</button>
+      </div>
+      <p class="modal-note">Косметика не влияет на баланс и выигрыши — оплата в Telegram Stars.</p>
+      <div id="shop-items"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="/app.js"></script>
